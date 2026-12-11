@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --canvas: #FAF8F6;
+  --surface: #FFFFFF;
+  --surface-muted: #F3EFEA;
+  --border-hairline: #E5DFD8;
+  --text-primary: #181414;
+  --text-secondary: #5C5250;
+  --accent-blood-light: #9E0B16;
+  --accent-blood-dark: #E0313D;
+  --accent-blood: var(--accent-blood-light);
+  --accent-blood-hover: #7A0710;
+  --accent-blood-soft: rgba(158, 11, 22, 0.08);
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html.dark {
+  --canvas: #0D0B0B;
+  --surface: #161212;
+  --surface-muted: #211B1B;
+  --border-hairline: #2D2525;
+  --text-primary: #F6F1EE;
+  --text-secondary: #B6AAA6;
+  --accent-blood: var(--accent-blood-dark);
+  --accent-blood-hover: #B91C28;
+  --accent-blood-soft: rgba(224, 49, 61, 0.16);
+}
+
+html[data-contrast="high"] {
+  --canvas: #000000 !important;
+  --surface: #0A0A0A !important;
+  --surface-muted: #141414 !important;
+  --border-hairline: #FFFFFF !important;
+  --text-primary: #FFFFFF !important;
+  --text-secondary: #FDE047 !important;
+  --accent-blood: #FF3B4E !important;
+  --accent-blood-hover: #FF6B79 !important;
+  --accent-blood-soft: rgba(255, 59, 78, 0.22) !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-dyslexia="true"] body,
+html[data-dyslexia="true"] .font-display,
+html[data-dyslexia="true"] button,
+html[data-dyslexia="true"] input,
+html[data-dyslexia="true"] textarea,
+html[data-dyslexia="true"] select {
+  font-family: 'OpenDyslexic', Verdana, 'Comic Sans MS', sans-serif !important;
+  letter-spacing: 0.035em;
+  word-spacing: 0.14em;
+  line-height: 1.82;
+}
+
+html[data-vision="protanopia"] #app-visual-root {
+  filter: url(#protanopia-filter);
+}
+
+html[data-vision="deuteranopia"] #app-visual-root {
+  filter: url(#deuteranopia-filter);
+}
+
+html[data-vision="tritanopia"] #app-visual-root {
+  filter: url(#tritanopia-filter);
+}
+
+html[data-vision="achromatopsia"] #app-visual-root {
+  filter: grayscale(100%);
+}
+
+html[data-focus-highlight="true"] *:focus-visible {
+  outline: 3px solid #F59E0B !important;
+  outline-offset: 3px !important;
+}
+
+html[data-focus-highlight="true"] p:hover,
+html[data-focus-highlight="true"] article:hover {
+  box-shadow: inset 0 0 0 1px var(--accent-blood);
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
